@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@theme inline {
+  --font-sans: var(--font-geist), 'Microsoft YaHei', sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --color-background: #f6f7f5;
+  --color-foreground: #25342e;
+  --color-card: #ffffff;
+  --color-card-foreground: #25342e;
+  --color-primary: #315e4d;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e8eee9;
+  --color-secondary-foreground: #315e4d;
+  --color-muted: #f0f2ef;
+  --color-muted-foreground: #78837c;
+  --color-border: #e6eae5;
+  --color-input: #e6eae5;
+  --color-ring: #315e4d;
+  --color-accent: #edf2ee;
+  --color-accent-foreground: #315e4d;
+  --color-destructive: #b56c50;
+  --radius: 0.6rem;
+}
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f7f5; color: #25342e; font-size: 14px; line-height: 1.5; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #315e4d; outline-offset: 2px; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { background: #dce2dc; border-radius: 9px; }
