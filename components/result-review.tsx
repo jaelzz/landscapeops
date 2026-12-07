@@ -15,7 +15,7 @@ export type ResultVersion = {
   reviewComment?: string
   demo?: boolean
 }
-export type Task = { id: number; name: string; project: string; owner: string; reviewer: string; date: string; state: string; versions: ResultVersion[] }
+export type Task = { id: number; name: string; project: string; owner: string; reviewer: string; date: string; state: string; versions: ResultVersion[]; reportId?: string }
 
 const secondaryButton = 'inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-muted'
 const primaryButton = 'inline-flex items-center justify-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:opacity-90'
