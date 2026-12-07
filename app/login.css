@@ -1,0 +1,44 @@
+/* Centered sign-in; branding stays in the upper-left corner. */
+.login-page{min-height:100svh;background:#fff;display:flex;flex-direction:column;color:#252525}
+.login-header{padding:28px 36px;flex-shrink:0}
+.login-brand{display:inline-flex;align-items:center;gap:12px;width:max-content;font-size:16px;font-weight:650;letter-spacing:2px}
+.login-logo{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:#252525;color:#fff;border-radius:7px;font-size:22px;font-weight:600;letter-spacing:0;flex-shrink:0}
+.login-brand small{display:block;font-size:9px;color:#888;letter-spacing:1.5px;font-weight:400;margin-top:3px}
+.login-panel{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 24px 96px;min-width:0}
+.login-form-wrap{width:100%;max-width:420px}
+.login-form-wrap h1{font-size:29px;letter-spacing:1px;font-weight:600;line-height:1.5;text-align:center;margin:0}
+.login-description{font-size:12px;color:#888;margin-top:10px;text-align:center;line-height:1.8}
+.login-form{display:flex;flex-direction:column;gap:18px;margin-top:30px}
+.login-field{display:block;min-width:0}
+.login-field>span{display:block;font-size:12px;font-weight:550;color:#555;margin-bottom:8px}
+.login-input{display:flex;align-items:center;gap:10px;border:1px solid #dcdcdc;border-radius:7px;padding:0 12px;min-height:45px;background:#fff;color:#999;transition:border-color .15s}
+.login-input:focus-within{border-color:#333;box-shadow:0 0 0 3px #00000005}
+.login-input>svg{flex-shrink:0}
+.login-input input,.login-input select{background:transparent;border:0;outline:none!important;box-shadow:none;font-size:12px;width:100%;min-width:0;padding:12px 0;color:#333;line-height:1.7}
+.login-input input::placeholder{color:#aaa;font-size:11px}
+.login-input select{cursor:pointer}
+.login-input button{display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:5px;color:#999;border-radius:4px}
+.login-input button:hover{color:#333;background:#f3f3f3}
+.login-role-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.login-identity{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #eaeaea;background:#f8f8f8;border-radius:7px;margin-top:-2px}
+.login-identity>span:first-child{display:flex;align-items:center;justify-content:center;border:1px solid #e1e1e1;border-radius:50%;width:32px;height:32px;background:#eee;font-size:10px;color:#555;flex-shrink:0}
+.login-identity strong{display:block;font-size:12px;font-weight:550;color:#444}
+.login-identity small{display:block;font-size:10px;color:#999;margin-top:3px}
+.login-identity-role{margin-left:auto;font-size:10px;color:#888}
+.login-submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:1px solid #202020;background:#202020;color:#fff;padding:14px 17px;border-radius:7px;font-size:13px;font-weight:500;transition:background .15s}
+.login-submit:hover{background:#393939}
+.login-submit:focus-visible{outline-offset:3px}
+.login-demo-note{font-size:10px;color:#999;line-height:1.9;margin-top:-4px;text-align:center}
+.login-error{font-size:12px;color:#333;background:#f3f3f3;border-left:2px solid #555;padding:10px 12px;line-height:1.8;border-radius:0 4px 4px 0}
+.workspace-account{display:flex;align-items:center;gap:10px}.workspace-account-info{text-align:right;min-width:0}.workspace-account-info strong{display:block;font-size:12px;font-weight:550}.workspace-account-info small{display:block;font-size:10px;color:#888;margin-top:3px}.workspace-signout{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-left:1px solid #e5e5e5;padding:4px 0 4px 13px;color:#777;font-size:11px;margin-left:5px}.workspace-signout:hover{color:#222}.workspace-signout-icon{display:flex;align-items:center;justify-content:center;padding:7px;border-radius:5px}.workspace-signout-icon:hover{background:#eee}
+.knowledge-workspace{min-height:100svh;background:#f7f7f7}
+.knowledge-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 32px;border-bottom:1px solid #e5e5e5;background:#fff}
+.knowledge-content{max-width:1200px;margin:0 auto;padding:40px 28px}
+.knowledge-breadcrumb{font-size:11px;color:#999;margin-bottom:12px}
+.knowledge-content>h1{font-size:26px;font-weight:600}
+.knowledge-placeholder{margin-top:26px;min-height:370px;display:flex;align-items:center;justify-content:center;flex-direction:column;border:1px solid #e5e5e5;border-radius:12px;background:#fff;padding:32px;text-align:center}
+.knowledge-placeholder svg{color:#999;margin-bottom:18px}
+.knowledge-placeholder h2{font-size:16px;font-weight:550}
+.knowledge-placeholder p{font-size:12px;color:#999;margin-top:10px;line-height:1.8}
+@media(max-width:600px){.login-header{padding:22px 24px}.login-panel{padding:22px 24px 60px}.login-form-wrap h1{font-size:26px}.login-brand{font-size:14px}.login-logo{width:33px;height:33px}.workspace-account-info{display:none}.workspace-signout{border:0;padding-left:0}.workspace-signout span{display:none}.knowledge-header{padding:20px}.knowledge-content{padding:28px 20px}}
+@media(max-width:360px){.login-role-fields{grid-template-columns:1fr;gap:18px}}

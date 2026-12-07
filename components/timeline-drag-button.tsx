@@ -1,0 +1,10 @@
+'use client'
+import {useEffect,useRef,useState,type ButtonHTMLAttributes,type PointerEvent} from 'react'
+export function TimelineDragButton({dayWidth,onMove,editable,describe,...props}:ButtonHTMLAttributes<HTMLButtonElement>&{dayWidth:number;onMove:(days:number)=>void;editable:boolean;describe:(days:number)=>string}){
+ const drag=useRef<{id:number;x:number;ready:boolean;days:number;timer:ReturnType<typeof setTimeout>}|null>(null),suppress=useRef(false)
+ const [days,setDays]=useState(0),[active,setActive]=useState(false)
+ useEffect(()=>()=>{if(drag.current)clearTimeout(drag.current.timer)},[])
+ function stop(){if(drag.current)clearTimeout(drag.current.timer);drag.current=null;setActive(false);setDays(0)}
+ function down(e:PointerEvent<HTMLButtonElement>){if(!editable||e.button!==0)return;e.currentTarget.setPointerCapture(e.pointerId);suppress.current=false;const current={id:e.pointerId,x:e.clientX,ready:false,days:0,timer:setTimeout(()=>{current.ready=true;setActive(true)},240)};drag.current=current}
+ return <button {...props} className={`${props.className||''} ${editable?'sc-draggable':''} ${active?'sc-drag-active':''}`} style={{...props.style,translate:active?`${days*dayWidth}px 0`:undefined}} onPointerDown={down} onPointerMove={e=>{const current=drag.current;if(!current?.ready)return;current.days=Math.round((e.clientX-current.x)/dayWidth);setDays(current.days)}} onPointerUp={e=>{const current=drag.current;if(!current)return;const shift=current.days,held=current.ready;suppress.current=held;stop();if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);if(held&&shift)onMove(shift)}} onPointerCancel={()=>{suppress.current=true;stop()}} onLostPointerCapture={()=>{if(drag.current)stop()}} onClick={e=>{if(suppress.current){suppress.current=false;e.preventDefault();return}props.onClick?.(e)}} onKeyDown={e=>{if(editable&&e.altKey&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();onMove(e.key==='ArrowLeft'?-1:1)}else props.onKeyDown?.(e)}}>{props.children}{active&&<span className="sc-drag-hint">{describe(days)}{days?` · ${days>0?'+':''}${days} 天`:' · 拖动调整日期'}</span>}</button>
+}
